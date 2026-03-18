@@ -2,13 +2,18 @@ import java.util.Scanner;
 
 public class WEEK9AND10PROBS {
 
-    // Method to compare two strings using charAt()
+    public static String getSubstringUsingCharAt(String text, int start, int end) {
+        StringBuilder result = new StringBuilder();
+        for (int i = start; i < end; i++) {
+            result.append(text.charAt(i));
+        }
+        return result.toString();
+    }
+
     public static boolean compareStrings(String str1, String str2) {
-        // If lengths differ, strings are not equal
         if (str1.length() != str2.length()) {
             return false;
         }
-        // Compare each character using charAt()
         for (int i = 0; i < str1.length(); i++) {
             if (str1.charAt(i) != str2.charAt(i)) {
                 return false;
@@ -20,20 +25,19 @@ public class WEEK9AND10PROBS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        // Take user input for 2 strings using next()
-        String str1 = input.next();
-        String str2 = input.next();
+        String text  = input.next();
+        int start    = input.nextInt();
+        int end      = input.nextInt();
 
-        // Compare using user-defined charAt() method
-        boolean charAtResult = compareStrings(str1, str2);
+        String charAtSubstring = getSubstringUsingCharAt(text, start, end);
 
-        // Compare using built-in equals() method
-        boolean equalsResult = str1.equals(str2);
+        String builtInSubstring = text.substring(start, end);
 
-        // Display results
-        System.out.println("Comparison using charAt() method:  " + charAtResult);
-        System.out.println("Comparison using equals() method:  " + equalsResult);
-        System.out.println("Both methods give the same result:  " + (charAtResult == equalsResult));
+        boolean areEqual = compareStrings(charAtSubstring, builtInSubstring);
+
+        System.out.println("Substring using charAt():    " + charAtSubstring);
+        System.out.println("Substring using substring(): " + builtInSubstring);
+        System.out.println("Both substrings are equal:   " + areEqual);
 
         input.close();
     }
