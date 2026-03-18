@@ -2,20 +2,20 @@ import java.util.Scanner;
 
 public class WEEK9AND10PROBS {
 
-    public static String getSubstringUsingCharAt(String text, int start, int end) {
-        StringBuilder result = new StringBuilder();
-        for (int i = start; i < end; i++) {
-            result.append(text.charAt(i));
+    public static char[] getCharacters(String text) {
+        char[] chars = new char[text.length()];
+        for (int i = 0; i < text.length(); i++) {
+            chars[i] = text.charAt(i);
         }
-        return result.toString();
+        return chars;
     }
 
-    public static boolean compareStrings(String str1, String str2) {
-        if (str1.length() != str2.length()) {
+    public static boolean compareCharArrays(char[] arr1, char[] arr2) {
+        if (arr1.length != arr2.length) {
             return false;
         }
-        for (int i = 0; i < str1.length(); i++) {
-            if (str1.charAt(i) != str2.charAt(i)) {
+        for (int i = 0; i < arr1.length; i++) {
+            if (arr1[i] != arr2[i]) {
                 return false;
             }
         }
@@ -25,19 +25,23 @@ public class WEEK9AND10PROBS {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        String text  = input.next();
-        int start    = input.nextInt();
-        int end      = input.nextInt();
+        String text = input.next();
 
-        String charAtSubstring = getSubstringUsingCharAt(text, start, end);
+        char[] userDefinedChars = getCharacters(text);
 
-        String builtInSubstring = text.substring(start, end);
+        char[] builtInChars = text.toCharArray();
 
-        boolean areEqual = compareStrings(charAtSubstring, builtInSubstring);
+        boolean areEqual = compareCharArrays(userDefinedChars, builtInChars);
 
-        System.out.println("Substring using charAt():    " + charAtSubstring);
-        System.out.println("Substring using substring(): " + builtInSubstring);
-        System.out.println("Both substrings are equal:   " + areEqual);
+        System.out.print("Characters using user-defined method: ");
+        for (char c : userDefinedChars) { System.out.print(c + " "); }
+        System.out.println();
+
+        System.out.print("Characters using toCharArray():       ");
+        for (char c : builtInChars) { System.out.print(c + " "); }
+        System.out.println();
+
+        System.out.println("Both arrays are equal: " + areEqual);
 
         input.close();
     }
